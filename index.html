@@ -1,0 +1,1352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPatch Intelligence Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b1220;
+    color: #e8eef8;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    background: #111c2e;
+    padding: 25px 16px;
+    border-right: 1px solid #26364b;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #41d6b0;
+    margin: 10px;
+    margin-bottom: 40px;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    color: #899bb3;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.nav-item {
+    padding: 14px;
+    margin: 7px 0;
+    color: #9babc0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #20344d;
+    color: #50dfbd;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: #91a2b9;
+    font-size: 13px;
+}
+
+/* DEMO BUTTON */
+
+.demo-badge {
+    background: #153b35;
+    color: #5be4bd;
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+    border: 1px solid #287b68;
+    cursor: pointer;
+}
+
+.demo-badge:hover {
+    background: #20634f;
+}
+
+/* PAGES */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: #152237;
+    border: 1px solid #283950;
+    padding: 20px;
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: #a5b4c8;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.number {
+    font-size: 31px;
+    font-weight: bold;
+    margin: 14px 0 8px;
+}
+
+.green { color: #46dfa7; }
+.yellow { color: #ffd166; }
+.red { color: #ff707d; }
+.blue { color: #67b9ff; }
+
+.small-text {
+    font-size: 12px;
+    color: #8799b1;
+}
+
+.section-title {
+    margin: 27px 0 16px;
+    font-size: 19px;
+}
+
+/* LAYOUT */
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+}
+
+/* PROGRESS */
+
+.progress {
+    background: #293b51;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 17px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #40d6a2;
+    border-radius: 20px;
+    transition: .5s;
+}
+
+/* LED BOARD */
+
+.led-board {
+    display: flex;
+    justify-content: space-around;
+    padding: 30px 10px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.led {
+    text-align: center;
+    min-width: 90px;
+}
+
+.bulb {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    opacity: .13;
+    transition: .3s;
+}
+
+.bulb.on {
+    opacity: 1;
+}
+
+.bulb.green-led {
+    background: #30dc91;
+    box-shadow: 0 0 28px #30dc91;
+}
+
+.bulb.yellow-led {
+    background: #ffd166;
+    box-shadow: 0 0 28px #ffd166;
+}
+
+.bulb.red-led {
+    background: #ff5264;
+    box-shadow: 0 0 28px #ff5264;
+}
+
+/* TABLE */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #293a50;
+}
+
+th { color: #94a8c0; }
+
+.status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.compliant {
+    background: #154d3c;
+    color: #6ae8b5;
+}
+
+.pending {
+    background: #55441f;
+    color: #ffdc78;
+}
+
+.noncompliant {
+    background: #542d37;
+    color: #ff919a;
+}
+
+/* BUTTONS AND INPUTS */
+
+button {
+    background: #19a98c;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px 3px;
+    font-size: 13px;
+}
+
+button:hover {
+    background: #128a73;
+}
+
+.secondary {
+    background: #34465f;
+}
+
+input, select {
+    background: #0e1929;
+    border: 1px solid #354960;
+    color: white;
+    padding: 11px;
+    border-radius: 7px;
+    margin: 7px 4px;
+    outline: none;
+}
+
+label {
+    display: block;
+    color: #b5c4d6;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* ALERTS */
+
+.alert {
+    background: #49351f;
+    color: #ffda93;
+    padding: 15px;
+    border-left: 4px solid #ffbd59;
+    border-radius: 7px;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.info {
+    background: #143b37;
+    color: #9cebd6;
+    padding: 15px;
+    border-left: 4px solid #40d6a8;
+    border-radius: 7px;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+/* HISTORY */
+
+.history-item {
+    border-left: 2px solid #3d617a;
+    padding: 5px 0 20px 20px;
+    margin-left: 8px;
+}
+
+.history-item p {
+    color: #8fa2ba;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* CHART */
+
+.chart {
+    height: 180px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 15px;
+    padding: 15px 5px;
+    margin-bottom: 20px;
+}
+
+.bar {
+    background: linear-gradient(#42e0b2, #168c82);
+    width: 11%;
+    border-radius: 7px 7px 0 0;
+    position: relative;
+}
+
+.bar span {
+    position: absolute;
+    top: 105%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #a5b4c7;
+    font-size: 11px;
+}
+
+/* DEMO MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.82);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: #192a40;
+    border: 1px solid #3a526b;
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    box-shadow: 0 15px 50px #0008;
+}
+
+.modal-content h2 {
+    color: #51dfbd;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #b5c4d6;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.close-btn {
+    background: #43546a;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #70829a;
+    font-size: 12px;
+    padding: 25px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 12px;
+    }
+
+    .logo {
+        margin: 8px;
+    }
+
+    .nav-item {
+        display: inline-block;
+        padding: 9px;
+        font-size: 12px;
+        margin: 3px;
+    }
+
+    .main {
+        margin: 0;
+        padding: 16px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .number {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        ◈ SmartPatch
+        <span>INTELLIGENCE SYSTEM</span>
+    </div>
+
+    <nav>
+
+        <div class="nav-item active"
+        onclick="showPage('overview',this)">
+            ▦ &nbsp; Overview
+        </div>
+
+        <div class="nav-item"
+        onclick="showPage('servers',this)">
+            ▣ &nbsp; Server Monitoring
+        </div>
+
+        <div class="nav-item"
+        onclick="showPage('led',this)">
+            ● &nbsp; LED Board
+        </div>
+
+        <div class="nav-item"
+        onclick="showPage('intelligence',this)">
+            ✧ &nbsp; Smart Intelligence
+        </div>
+
+        <div class="nav-item"
+        onclick="showPage('history',this)">
+            ◷ &nbsp; Patch History
+        </div>
+
+        <div class="nav-item"
+        onclick="showPage('settings',this)">
+            ⚙ &nbsp; Settings
+        </div>
+
+    </nav>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <header class="header">
+
+        <div>
+            <h1>Patch Compliance Dashboard</h1>
+
+            <p class="subtitle">
+                Smart monitoring for server security and software updates.
+            </p>
+        </div>
+
+        <button class="demo-badge" onclick="openDemo()">
+            ● DEMO MODE ↗
+        </button>
+
+    </header>
+
+
+    <!-- OVERVIEW -->
+
+    <section id="overview" class="page active">
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Total Servers</h3>
+                <div class="number blue" id="total">10</div>
+                <p class="small-text">Monitored servers</p>
+            </div>
+
+            <div class="card">
+                <h3>Compliant Servers</h3>
+                <div class="number green" id="good">6</div>
+                <p class="small-text">Successfully updated</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending Updates</h3>
+                <div class="number yellow" id="wait">3</div>
+                <p class="small-text">Waiting for updates</p>
+            </div>
+
+            <div class="card">
+                <h3>Non-Compliant</h3>
+                <div class="number red" id="bad">1</div>
+                <p class="small-text">Need attention</p>
+            </div>
+
+        </div>
+
+
+        <div class="two-column">
+
+            <div class="card">
+
+                <h3>Overall Patch Compliance</h3>
+
+                <div class="number green" id="percentage">60%</div>
+
+                <div class="progress">
+                    <div class="progress-fill"
+                    id="progress"
+                    style="width:60%">
+                    </div>
+                </div>
+
+                <p class="small-text">
+                    Percentage of compliant servers.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>System Health</h3>
+
+                <div class="info" id="systemMessage">
+                    Monitoring active. Some servers need attention.
+                </div>
+
+                <p class="small-text">
+                    Last update:
+                    <span id="lastUpdate">Just now</span>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <h2 class="section-title">
+            Physical LED Status Board
+        </h2>
+
+        <div class="card">
+
+            <div class="led-board">
+
+                <div class="led">
+                    <div class="bulb green-led" id="greenLed"></div>
+                    <h3 class="green">GREEN</h3>
+                    <p class="small-text">Compliant</p>
+                </div>
+
+                <div class="led">
+                    <div class="bulb yellow-led" id="yellowLed"></div>
+                    <h3 class="yellow">YELLOW</h3>
+                    <p class="small-text">Pending</p>
+                </div>
+
+                <div class="led">
+                    <div class="bulb red-led" id="redLed"></div>
+                    <h3 class="red">RED</h3>
+                    <p class="small-text">Non-Compliant</p>
+                </div>
+
+            </div>
+
+            <div class="info" id="ledStatus">
+                Current status will appear here.
+            </div>
+
+            <p class="small-text">
+                Simulated LED indicators. Actual hardware requires ESP32.
+            </p>
+
+        </div>
+
+
+        <h2 class="section-title">
+            Weekly Compliance Trend
+        </h2>
+
+        <div class="card">
+
+            <h3>Sample compliance percentage</h3>
+
+            <div class="chart">
+
+                <div class="bar" style="height:50%">
+                    <span>Mon</span>
+                </div>
+
+                <div class="bar" style="height:60%">
+                    <span>Tue</span>
+                </div>
+
+                <div class="bar" style="height:55%">
+                    <span>Wed</span>
+                </div>
+
+                <div class="bar" style="height:70%">
+                    <span>Thu</span>
+                </div>
+
+                <div class="bar" style="height:80%">
+                    <span>Fri</span>
+                </div>
+
+                <div class="bar" style="height:90%">
+                    <span>Sat</span>
+                </div>
+
+                <div class="bar" style="height:60%">
+                    <span>Sun</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVER MONITORING -->
+
+    <section id="servers" class="page">
+
+        <h2 class="section-title">Server Monitoring</h2>
+
+        <div class="card">
+
+            <h3>All Registered Servers</h3>
+
+            <br>
+
+            <input type="text"
+            id="search"
+            placeholder="Search server..."
+            oninput="filterServers()">
+
+            <select id="statusFilter"
+            onchange="filterServers()">
+
+                <option value="All">All Status</option>
+                <option value="Compliant">Compliant</option>
+                <option value="Pending">Pending</option>
+                <option value="Non-Compliant">Non-Compliant</option>
+
+            </select>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Server ID</th>
+                            <th>Operating System</th>
+                            <th>Missing Patches</th>
+                            <th>Last Scan</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="serverTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LED BOARD -->
+
+    <section id="led" class="page">
+
+        <h2 class="section-title">
+            Physical LED Control Board
+        </h2>
+
+        <div class="card">
+
+            <h3>Three LED Compliance Indicators</h3>
+
+            <div class="led-board">
+
+                <div class="led">
+                    <div class="bulb green-led" id="boardGreen"></div>
+                    <h3 class="green">GREEN</h3>
+                    <p class="small-text">Compliant</p>
+                </div>
+
+                <div class="led">
+                    <div class="bulb yellow-led" id="boardYellow"></div>
+                    <h3 class="yellow">YELLOW</h3>
+                    <p class="small-text">Pending</p>
+                </div>
+
+                <div class="led">
+                    <div class="bulb red-led" id="boardRed"></div>
+                    <h3 class="red">RED</h3>
+                    <p class="small-text">Non-Compliant</p>
+                </div>
+
+            </div>
+
+            <div class="info" id="boardMessage">
+                LED status will appear here.
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>ESP32 Device Information</h3>
+
+            <br>
+
+            <p>Device Name: ESP32-BOARD-01</p>
+            <br>
+            <p>Device Type: ESP32 IoT Controller</p>
+            <br>
+            <p>Communication: AWS IoT Core</p>
+            <br>
+            <p>Connection Status:
+                <span class="yellow">Demo - Not Connected</span>
+            </p>
+
+            <div class="alert">
+                Actual LED control requires ESP32 hardware and AWS IoT connection.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SMART INTELLIGENCE -->
+
+    <section id="intelligence" class="page">
+
+        <h2 class="section-title">
+            Smart Intelligence Center
+        </h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Deadline Risk</h3>
+                <div class="number yellow">Medium</div>
+                <p class="small-text">Illustrative assessment</p>
+            </div>
+
+            <div class="card">
+                <h3>Stale Scan Alerts</h3>
+                <div class="number red">2</div>
+                <p class="small-text">Sample outdated scans</p>
+            </div>
+
+            <div class="card">
+                <h3>Recommendations</h3>
+                <div class="number green">3</div>
+                <p class="small-text">Suggested actions</p>
+            </div>
+
+            <div class="card">
+                <h3>Monitoring</h3>
+                <div class="number green">Active</div>
+                <p class="small-text">Demo mode</p>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Smart Recommendations</h3>
+
+            <div class="alert">
+                <b class="red">⚠ Server 04 - High Priority</b>
+                <br><br>
+                Required security patches are missing.
+                <br>
+                Recommendation: Review missing patches and schedule an approved update.
+            </div>
+
+            <div class="alert">
+                <b class="yellow">◷ Server 03 - Deadline Approaching</b>
+                <br><br>
+                Pending updates need attention.
+                <br>
+                Recommendation: Review the patching schedule.
+            </div>
+
+            <div class="alert">
+                <b class="yellow">◷ Server 08 - Scan Verification</b>
+                <br><br>
+                Sample scan information is outdated.
+                <br>
+                Recommendation: Run a fresh compliance scan.
+            </div>
+
+        </div>
+
+        <div class="info">
+            Predictions and recommendations are sample outputs, not real AI predictions.
+        </div>
+
+    </section>
+
+
+    <!-- PATCH HISTORY -->
+
+    <section id="history" class="page">
+
+        <h2 class="section-title">Patch Activity History</h2>
+
+        <div class="card">
+
+            <div class="history-item">
+                <b class="green">✓ Server 01 - Patch Installation Successful</b>
+                <p>Today | Security updates installed.</p>
+            </div>
+
+            <div class="history-item">
+                <b class="yellow">◷ Server 03 - Update Pending</b>
+                <p>Today | Waiting for patch installation.</p>
+            </div>
+
+            <div class="history-item">
+                <b class="red">! Server 04 - Patch Failed</b>
+                <p>Today | Administrator review required.</p>
+            </div>
+
+            <div class="history-item">
+                <b class="green">✓ Server 05 - Compliance Verified</b>
+                <p>Yesterday | Successfully updated.</p>
+            </div>
+
+            <div class="history-item">
+                <b class="green">✓ Server 06 - Patch Installation Successful</b>
+                <p>Yesterday | Security updates installed.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SETTINGS -->
+
+    <section id="settings" class="page">
+
+        <h2 class="section-title">Dashboard Settings</h2>
+
+        <div class="card">
+
+            <h3>Update Server Status</h3>
+
+            <p class="small-text">
+                Change sample values to test the dashboard.
+            </p>
+
+            <label>Compliant Servers</label>
+            <input type="number" id="inputGood"
+            value="6" min="0" max="10">
+
+            <label>Pending Servers</label>
+            <input type="number" id="inputWait"
+            value="3" min="0" max="10">
+
+            <label>Non-Compliant Servers</label>
+            <input type="number" id="inputBad"
+            value="1" min="0" max="10">
+
+            <br>
+
+            <button onclick="updateDashboard()">
+                Update Dashboard
+            </button>
+
+            <button class="secondary" onclick="resetDashboard()">
+                Reset Values
+            </button>
+
+            <div class="info" id="settingMessage">
+                Total servers must equal 10.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DEMO MODE POPUP -->
+
+    <div class="modal" id="demoModal">
+
+        <div class="modal-content">
+
+            <h2>🚀 SmartPatch Demo Mode</h2>
+
+            <p>
+                Welcome to SmartPatch Intelligence!
+                You are using demonstration data.
+            </p>
+
+            <br>
+
+            <p>✓ 10 Sample Servers</p>
+            <p>✓ Dashboard Interaction</p>
+            <p>✓ Green, Yellow and Red LED Simulation</p>
+            <p>✓ Patch Compliance Monitoring</p>
+            <p>✓ Smart Recommendations</p>
+            <p>✓ Compliance History</p>
+
+            <br>
+
+            <button onclick="startDemo()">
+                Start Demo
+            </button>
+
+            <button class="close-btn" onclick="closeDemo()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <footer class="footer">
+
+        SmartPatch Intelligence | CC Product Prototype
+
+        <br><br>
+
+        IoT Based Patch Compliance Monitoring System
+
+    </footer>
+
+</main>
+
+
+<script>
+
+/* INITIAL SERVER DATA */
+
+const servers = [
+
+    {id:"Server 01",os:"Windows",missing:0,scan:"Today",status:"Compliant"},
+    {id:"Server 02",os:"Linux",missing:0,scan:"Today",status:"Compliant"},
+    {id:"Server 03",os:"Windows",missing:2,scan:"Today",status:"Pending"},
+    {id:"Server 04",os:"Linux",missing:5,scan:"Yesterday",status:"Non-Compliant"},
+    {id:"Server 05",os:"Windows",missing:0,scan:"Today",status:"Compliant"},
+    {id:"Server 06",os:"Linux",missing:0,scan:"Today",status:"Compliant"},
+    {id:"Server 07",os:"Windows",missing:0,scan:"Today",status:"Compliant"},
+    {id:"Server 08",os:"Linux",missing:1,scan:"3 days ago",status:"Pending"},
+    {id:"Server 09",os:"Windows",missing:0,scan:"Today",status:"Compliant"},
+    {id:"Server 10",os:"Linux",missing:1,scan:"Today",status:"Pending"}
+
+];
+
+
+/* COUNTS */
+
+const initialCounts = {
+    good: 6,
+    wait: 3,
+    bad: 1
+};
+
+let counts = {...initialCounts};
+
+
+/* NAVIGATION */
+
+function showPage(pageId, element) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+}
+
+
+/* DEMO MODE FUNCTIONS */
+
+function openDemo() {
+
+    document.getElementById("demoModal").style.display = "flex";
+
+}
+
+function closeDemo() {
+
+    document.getElementById("demoModal").style.display = "none";
+
+}
+
+function startDemo() {
+
+    counts = {...initialCounts};
+
+    document.getElementById("inputGood").value = 6;
+    document.getElementById("inputWait").value = 3;
+    document.getElementById("inputBad").value = 1;
+
+    renderDashboard();
+
+    closeDemo();
+
+    showPage(
+        "overview",
+        document.querySelector(".nav-item")
+    );
+
+}
+
+
+/* CLOSE POPUP WHEN CLICKING OUTSIDE */
+
+document.getElementById("demoModal").addEventListener("click", function(event) {
+
+    if(event.target === this) {
+        closeDemo();
+    }
+
+});
+
+
+/* SERVER TABLE */
+
+function displayServers() {
+
+    const table = document.getElementById("serverTable");
+
+    table.innerHTML = servers.map(server => {
+
+        let statusClass = "";
+
+        if(server.status === "Compliant") {
+            statusClass = "compliant";
+        }
+        else if(server.status === "Pending") {
+            statusClass = "pending";
+        }
+        else {
+            statusClass = "noncompliant";
+        }
+
+        return `
+        <tr>
+            <td>${server.id}</td>
+            <td>${server.os}</td>
+            <td>${server.missing}</td>
+            <td>${server.scan}</td>
+            <td>
+                <span class="status ${statusClass}">
+                    ${server.status}
+                </span>
+            </td>
+        </tr>
+        `;
+
+    }).join("");
+
+}
+
+
+/* SEARCH AND FILTER */
+
+function filterServers() {
+
+    const search = document.getElementById("search").value.toLowerCase();
+
+    const filter = document.getElementById("statusFilter").value;
+
+    const rows = document.querySelectorAll("#serverTable tr");
+
+    rows.forEach(row => {
+
+        const text = row.innerText.toLowerCase();
+
+        const matchesSearch = text.includes(search);
+
+        const matchesStatus =
+            filter === "All" ||
+            row.cells[4].innerText.trim() === filter;
+
+        row.style.display =
+            matchesSearch && matchesStatus ? "" : "none";
+
+    });
+
+}
+
+
+/* RENDER DASHBOARD */
+
+function renderDashboard() {
+
+    const total = counts.good + counts.wait + counts.bad;
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((counts.good / total) * 100);
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("good").innerText = counts.good;
+    document.getElementById("wait").innerText = counts.wait;
+    document.getElementById("bad").innerText = counts.bad;
+
+    document.getElementById("percentage").innerText =
+        percentage + "%";
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+
+
+    let message = "";
+
+    if(total === 0) {
+
+        message = "No servers are currently registered.";
+
+    }
+
+    else if(counts.bad > 0) {
+
+        message = "Non-compliant servers detected. Immediate review is recommended.";
+
+    }
+
+    else if(counts.wait > 0) {
+
+        message = "Some servers have pending updates.";
+
+    }
+
+    else {
+
+        message = "All monitored servers are compliant.";
+
+    }
+
+
+    document.getElementById("systemMessage").innerText = message;
+
+    document.getElementById("ledStatus").innerText = message;
+
+
+    document.getElementById("boardMessage").innerText =
+        "Green: " + counts.good +
+        " | Yellow: " + counts.wait +
+        " | Red: " + counts.bad;
+
+
+    /* LED CONTROL */
+
+    const greenOn =
+        counts.good > 0 &&
+        counts.bad === 0 &&
+        counts.wait === 0;
+
+    const yellowOn = counts.wait > 0;
+
+    const redOn = counts.bad > 0;
+
+
+    const greenIds = ["greenLed", "boardGreen"];
+    const yellowIds = ["yellowLed", "boardYellow"];
+    const redIds = ["redLed", "boardRed"];
+
+
+    greenIds.forEach(id => {
+        document.getElementById(id).classList.toggle("on", greenOn);
+    });
+
+    yellowIds.forEach(id => {
+        document.getElementById(id).classList.toggle("on", yellowOn);
+    });
+
+    redIds.forEach(id => {
+        document.getElementById(id).classList.toggle("on", redOn);
+    });
+
+
+    document.getElementById("lastUpdate").innerText =
+        new Date().toLocaleTimeString();
+
+}
+
+
+/* UPDATE SETTINGS */
+
+function updateDashboard() {
+
+    const good = Number(document.getElementById("inputGood").value);
+
+    const wait = Number(document.getElementById("inputWait").value);
+
+    const bad = Number(document.getElementById("inputBad").value);
+
+    const total = good + wait + bad;
+
+
+    if(
+        !Number.isInteger(good) ||
+        !Number.isInteger(wait) ||
+        !Number.isInteger(bad) ||
+        good < 0 ||
+        wait < 0 ||
+        bad < 0 ||
+        total !== 10
+    ) {
+
+        document.getElementById("settingMessage").innerText =
+            "Invalid values! Enter non-negative whole numbers whose total equals 10.";
+
+        return;
+
+    }
+
+
+    counts.good = good;
+    counts.wait = wait;
+    counts.bad = bad;
+
+    renderDashboard();
+
+    document.getElementById("settingMessage").innerText =
+        "Dashboard successfully updated!";
+
+}
+
+
+/* RESET SETTINGS */
+
+function resetDashboard() {
+
+    counts = {...initialCounts};
+
+    document.getElementById("inputGood").value = 6;
+    document.getElementById("inputWait").value = 3;
+    document.getElementById("inputBad").value = 1;
+
+    renderDashboard();
+
+    document.getElementById("settingMessage").innerText =
+        "Dashboard restored to original demo values.";
+
+}
+
+
+/* INITIALIZE */
+
+displayServers();
+
+renderDashboard();
+
+</script>
+
+</body>
+</html>
